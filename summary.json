@@ -1,0 +1,268 @@
+{
+  "experiment": "gemini-transcribe-1-vs-universal-3-5-pro-pt-br",
+  "startedAt": "2026-12-11T01:11:19.076Z",
+  "finishedAt": "2026-12-11T01:48:43.007Z",
+  "dataset": "google/fleurs",
+  "license": "CC-BY-4.0",
+  "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "audioSeconds": 11660.1,
+  "matchedAudioSeconds": 11651.34,
+  "plannedFiles": 919,
+  "pairedCompleted": 918,
+  "failures": 1,
+  "failedSamples": [
+    {
+      "sample": "fleurs-407",
+      "provider": "google",
+      "elapsedMs": 180006,
+      "failure": "Transport or response failure; inspect local submission state.",
+      "reservedCostUsd": 0.00427375
+    }
+  ],
+  "allAttempted": {
+    "google": {
+      "attempted": 919,
+      "completed": 918,
+      "failures": 1,
+      "wordErrors": 567,
+      "referenceWords": 21475,
+      "wer": 0.02640279394644936,
+      "substitutions": 373,
+      "deletions": 70,
+      "insertions": 124,
+      "characterErrors": 1399,
+      "referenceCharacters": 106239,
+      "cer": 0.013168422142527697,
+      "medianEndToEndMs": 1859,
+      "p95EndToEndMs": 5181,
+      "medianProcessingMs": 1859,
+      "estimatedCostUsd": 0.5998787499999995
+    },
+    "assemblyai": {
+      "attempted": 919,
+      "completed": 919,
+      "failures": 0,
+      "wordErrors": 698,
+      "referenceWords": 21475,
+      "wer": 0.03250291036088475,
+      "substitutions": 484,
+      "deletions": 74,
+      "insertions": 140,
+      "characterErrors": 1606,
+      "referenceCharacters": 106239,
+      "cer": 0.015116859157183332,
+      "medianEndToEndMs": 5818,
+      "p95EndToEndMs": 8253,
+      "medianProcessingMs": 4165,
+      "estimatedCostUsd": 0.7064750000000002
+    }
+  },
+  "models": {
+    "google": {
+      "files": 918,
+      "attempted": 919,
+      "scoredFiles": 918,
+      "wordErrors": 556,
+      "referenceWords": 21464,
+      "wer": 0.025903838986209467,
+      "characterErrors": 1334,
+      "referenceCharacters": 106174,
+      "cer": 0.012564281274134911,
+      "medianEndToEndMs": 1859,
+      "p95EndToEndMs": 5181,
+      "medianProcessingMs": null,
+      "p95ProcessingMs": null,
+      "estimatedCostUsd": 0.59987875,
+      "timestampAudit": {
+        "inBoundsFiles": 918,
+        "monotonicFiles": 918,
+        "toleranceSeconds": 0.05,
+        "meaning": "Structural checks only; no gold timestamp alignment score"
+      }
+    },
+    "assemblyai": {
+      "files": 919,
+      "attempted": 919,
+      "scoredFiles": 918,
+      "wordErrors": 698,
+      "referenceWords": 21464,
+      "wer": 0.03251956764815505,
+      "characterErrors": 1606,
+      "referenceCharacters": 106174,
+      "cer": 0.015126113737826586,
+      "medianEndToEndMs": 5814,
+      "p95EndToEndMs": 8249,
+      "medianProcessingMs": 4158,
+      "p95ProcessingMs": 5576,
+      "estimatedCostUsd": 0.706475,
+      "timestampAudit": {
+        "inBoundsFiles": 918,
+        "monotonicFiles": 918,
+        "toleranceSeconds": 0.05,
+        "meaning": "Structural checks only; no gold timestamp alignment score"
+      }
+    }
+  },
+  "accountedEstimateUsd": 1.3227355555555556,
+  "budgetCapUsd": 5,
+  "independentScorer": "Python Levenshtein cross-check; agrees with existing TypeScript scorer",
+  "pairWins": {
+    "google": 173,
+    "assemblyai": 86,
+    "tie": 659
+  },
+  "examples": [
+    {
+      "sample": "fleurs-60",
+      "difference": -6,
+      "reference": "Sua fama de epicentro do luxo começou por volta de 400 d.C. e durou até cerca de 1100 d.C.",
+      "google": "Sua fama de epicentro do luxo começou por volta de 400 d.C. e durou até 1100 d.C.",
+      "assemblyai": "Sua fama de epicentro do luxo começou por volta de 400 depois de Cristo e durou até 1100 depois de Cristo.",
+      "googleErrors": 2,
+      "assemblyaiErrors": 8
+    },
+    {
+      "sample": "fleurs-358",
+      "difference": 3,
+      "reference": "O Dr. Malar Balasubramanian, 29, foi achado em Blue Ash, Ohio, um subúrbio com aproximadamente 15 milhas do norte de Cincinnati, caído no chão do lado da estrada usando uma camiseta e roupa íntima em um estado aparentemente sob medicado forte.",
+      "google": "O Dr. Malar Balasubramanian, 29, foi achado em Blue Ash, Ohio, um subúrbio com aproximadamente 15 milhas ao norte de Cincinnati, caído no chão do lado da estrada usando uma camiseta e roupa íntima em um estado aparentemente submedicado forte.",
+      "assemblyai": "O Dr. Malar Balasubramanian, 29, foi achado em Blue Ash, Ohio, um subúrbio com aproximadamente 15 milhas do norte de Cincinnati, caído no chão do lado da estrada usando uma camiseta e roupa íntima, em um estado aparentemente sob medicado forte.",
+      "googleErrors": 3,
+      "assemblyaiErrors": 0
+    }
+  ],
+  "camara": [
+    {
+      "clip": "luciana-sardinha-legendas",
+      "provider": "google",
+      "model": "gemini-transcribe-1",
+      "source": {
+        "originalSha256": "5d78c0389ccc301f9aaa8bf89a1b78da4f9cf54da2cef56acbca44afd1e4d44c",
+        "wavSha256": "e5da0a1de52d4c7c4d0c1401b6f7f066605afc5ea2110c59d21fe1b2aba304d3",
+        "seconds": 59.98075,
+        "transform": "ffmpeg mono PCM s16le 16000 Hz, first audio stream, no metadata"
+      },
+      "timedWords": 130,
+      "timestampsMonotonic": true,
+      "timestampsWithinAudio": true,
+      "speakerCount": 0,
+      "turns": [],
+      "estimatedCostUsd": 0.00311375,
+      "text": "muito eh relacionado ao convívio, à diversão, eh e assim como outros países no mundo. O A gente tem o marketing hoje generalizado, né, como um elemento positivo e comum da vida cotidiana. A gente não vê uma propaganda dizendo dos malefícios dele. Eh, e aí a gente tem algumas práticas da indústria e e que a sociedade acompanha ao longo aí desses 30 anos. E eu queria colocar aqui porque eu acho que pode ser um suporte para nossa discussão mais à frente, depois que as colegas eh também apresentarem. Uma das práticas da comercialização das bebidas alcoólicas são as campanhas integradas de marketing. Então, mensagens publicitárias consistentes em vários canais, incluindo a transmissão eh da mídia impressa ou outdoors ou malas diretas em massa, elas alcançam consumidores alvo"
+    },
+    {
+      "clip": "luciana-sardinha-legendas",
+      "provider": "assemblyai",
+      "model": "universal-3-5-pro",
+      "source": {
+        "originalSha256": "5d78c0389ccc301f9aaa8bf89a1b78da4f9cf54da2cef56acbca44afd1e4d44c",
+        "wavSha256": "e5da0a1de52d4c7c4d0c1401b6f7f066605afc5ea2110c59d21fe1b2aba304d3",
+        "seconds": 59.98075,
+        "transform": "ffmpeg mono PCM s16le 16000 Hz, first audio stream, no metadata"
+      },
+      "timedWords": 123,
+      "timestampsMonotonic": true,
+      "timestampsWithinAudio": true,
+      "speakerCount": 0,
+      "turns": [],
+      "estimatedCostUsd": 0.0034999999999999996,
+      "text": "muito relacionado ao convívio, à diversão, e assim como outros países no mundo. A gente tem o marketing hoje generalizado, né, como um elemento positivo e comum da vida cotidiana. A gente não vê uma propaganda dizendo dos malefícios dele. E aí a gente tem algumas práticas da indústria e que a sociedade acompanha ao longo aí desses 30 anos. E eu queria colocar aqui porque que eu acho que pode ser um suporte para nossa discussão mais à frente, depois que as colegas também apresentarem. Uma das práticas da comercialização das bebidas alcoólicas são as campanhas integradas de marketing. Então, mensagens publicitárias consistentes em vários canais, incluindo a transmissão da mídia impressa, outdoors ou malas diretas em massa, elas alcançam consumidores-alvo em"
+    },
+    {
+      "clip": "erika-luciana-audiencia",
+      "provider": "google",
+      "model": "gemini-transcribe-1",
+      "source": {
+        "originalSha256": "0911291c200c808f438bc2b850654cf6338f35b27d434e7cef7b4e4d0d79d928",
+        "wavSha256": "d774b5f60129d16b1e14c99fb16508e8150e7e268bdbec77bcdf1f5b49b6f60e",
+        "seconds": 84.009813,
+        "transform": "ffmpeg mono PCM s16le 16000 Hz, first audio stream, no metadata"
+      },
+      "timedWords": 175,
+      "timestampsMonotonic": true,
+      "timestampsWithinAudio": true,
+      "speakerCount": 2,
+      "turns": [
+        {
+          "speaker": "spk:0",
+          "start": 1.28,
+          "end": 61.1
+        },
+        {
+          "speaker": "spk:1",
+          "start": 63.4,
+          "end": 83.48
+        }
+      ],
+      "estimatedCostUsd": 0.0043375,
+      "text": "eh Maiara. Eu queria vou chamar para compor a mesa a senhora Laura Curi, que é coordenadora do projeto do álcool da ACT Promoção da Saúde. Chamar a Luciana Sardinha, representante da Vital Strategies e a senhora Grazi Santoro, que é presidente da associação Alcoolismo Feminino. Então chamar eh para que vocês possam compor a a nossa mesa e eu gostaria de passar de pronto a palavra para Laura Curi para que ela possa ela que aqui é coordenadora do projeto do álcool da ACT Promoção da Saúde, para que ela possa fazer a sua a sua a sua exposição. Mas enfim, Laura. Bom, passo então até que a Laura eh chegue, saiu da sala, eh para a senhora Luciana Sardinha, representante da Vital Strategies. Bom dia a todos. Eh, cumprimento a deputada, muito obrigado pelo convite de podermos estar aqui discutindo por um problema tão relevante ao mesmo tempo que estamos comemorando 30 anos de uma lei que fez toda a diferença eh na sociedade quando a gente pensa na na questão do tabaco."
+    },
+    {
+      "clip": "erika-luciana-audiencia",
+      "provider": "assemblyai",
+      "model": "universal-3-5-pro",
+      "source": {
+        "originalSha256": "0911291c200c808f438bc2b850654cf6338f35b27d434e7cef7b4e4d0d79d928",
+        "wavSha256": "d774b5f60129d16b1e14c99fb16508e8150e7e268bdbec77bcdf1f5b49b6f60e",
+        "seconds": 84.009813,
+        "transform": "ffmpeg mono PCM s16le 16000 Hz, first audio stream, no metadata"
+      },
+      "timedWords": 165,
+      "timestampsMonotonic": true,
+      "timestampsWithinAudio": true,
+      "speakerCount": 2,
+      "turns": [
+        {
+          "speaker": "A",
+          "start": 0.44,
+          "end": 62.488
+        },
+        {
+          "speaker": "B",
+          "start": 63.403,
+          "end": 83.672
+        }
+      ],
+      "estimatedCostUsd": 0.005430555555555556,
+      "text": "Obrigada, Maiara. Eu queria, vou chamar para compor a mesa a senhora Laura Cury, que é coordenadora do projeto do álcool da ACT Promoção da Saúde, chamar a Luciana Sardinha, representante da Vital Strategies, e a senhora Grazi Santoro, que representa a Associação Alcoolismo Feminino. Então chamar é para que vocês possam compor a nossa mesa. E eu gostaria de passar de pronto a palavra para Laura Cury, para que ela possa, ela que aqui é coordenadora do projeto do álcool da ACT Promoção da Saúde, para que ela possa fazer a sua exposição. Mas enfim, Laura. Bom, passo então até que a Laura chegue, saiu da sala. É para a senhora Luciana Sardinha, representante da Vital Strategies. Bom dia a todos, cumprimento a deputada, muito obrigada pelo convite de podermos estar aqui discutindo por um problema tão relevante, ao mesmo tempo que estamos comemorando 30 anos de uma lei que fez toda a diferença na sociedade quando a gente pensa na questão do tabaco,"
+    }
+  ],
+  "configuration": {
+    "google": {
+      "model": "gemini-transcribe-1",
+      "store": false,
+      "generation_config": {
+        "max_output_tokens": 512,
+        "transcription_config": {
+          "language_codes": [
+            "pt-BR"
+          ],
+          "mode": {
+            "type": "verbatim",
+            "timestamp_granularities": [
+              "word"
+            ]
+          }
+        }
+      }
+    },
+    "assemblyai": {
+      "speech_models": [
+        "universal-3-5-pro"
+      ],
+      "language_code": "pt",
+      "format_text": true,
+      "punctuate": true
+    }
+  },
+  "limitations": [
+    "Short read speech, not a general accuracy estimate",
+    "Public corpus; training overlap unknown",
+    "Model aliases may change internally",
+    "One attempt per recording, no retries; no statistical significance claim",
+    "Primary WER/CER and latency use matched successful pairs; all-attempted scores count failed output as deletions",
+    "Costs include all attempts; failed Google request retains its maximum token reservation",
+    "API token/duration cost estimates, not invoices",
+    "Google inline upload included in elapsed time; AssemblyAI upload and polling included in end-to-end time"
+  ]
+}
