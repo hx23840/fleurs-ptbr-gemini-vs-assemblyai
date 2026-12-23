@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FLEURS pt-BR ASR Benchmark Explorer — Gemini Transcribe 1 vs AssemblyAI Universal-3.5 Pro</title>
+  <meta name="description" content="Interactive explorer for all 919 Brazilian Portuguese recordings in the FLEURS pt-BR speech-to-text benchmark comparing Gemini Transcribe 1 and AssemblyAI Universal-3.5 Pro." />
+  <style>
+    :root { --bg: #faf8f3; --card: #ffffff; --ink: #1f2d24; --muted: #526358; --accent: #246342; --line: #dfd9cc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 1.85rem; margin: 0 0 8px; }
+    .sub { color: var(--muted); margin: 0 0 20px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .links a { display: inline-block; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.92rem; border: 1px solid var(--line); background: var(--card); color: var(--accent); }
+    .links a.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+    .card .k { font-size: 0.84rem; color: var(--muted); }
+    .card .v { font-size: 1.35rem; font-weight: 700; margin-top: 4px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    input, select { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 0.95rem; background: #fff; }
+    input { flex: 1; min-width: 220px; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 0.88rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: #f1ede3; font-weight: 600; }
+    .note { font-size: 0.86rem; color: var(--muted); margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>FLEURS pt-BR ASR Benchmark Explorer (919 Recordings)</h1>
+    <p class="sub">Reproducible head-to-head comparison of <strong>Gemini Transcribe 1</strong> vs. <strong>AssemblyAI Universal-3.5 Pro</strong> on Google FLEURS Brazilian Portuguese (Dec 11, 2026 · CC BY 4.0).</p>
+    <div class="links">
+      <a class="primary" href="https://transcrever.net/en/blog/gemini-transcribe-vs-assemblyai-pt-br">Full Benchmark Report (EN)</a>
+      <a href="https://transcrever.net/blog/gemini-transcribe-vs-assemblyai-pt-br">Relatório em Português (pt-BR)</a>
+      <a href="https://transcrever.net/como-testamos-transcricao-pt-br">pt-BR Methodology</a>
+      <a href="https://transcrever.net/">Transcrever Workbench</a>
+      <a href="./results.csv">Download results.csv (1,838 rows)</a>
+      <a href="./manifest.json">SHA-256 Manifest</a>
+    </div>
+
+    <div class="cards">
+      <div class="card"><div class="k">Matched WER (918 pairs)</div><div class="v">2.59% vs 3.25%</div><div class="k">Gemini (556/21,464) · AssemblyAI (698/21,464)</div></div>
+      <div class="card"><div class="k">Matched CER</div><div class="v">1.26% vs 1.51%</div><div class="k">1,334 vs 1,606 char edits</div></div>
+      <div class="card"><div class="k">Median End-to-End Time</div><div class="v">1.86 s vs 5.81 s</div><div class="k">1 Gemini timeout @ 180s (fleurs-407)</div></div>
+      <div class="card"><div class="k">Diarization Production Limit</div><div class="v">15 min / req (Gemini)</div><div class="k">8h plain audio vs 15m speaker diarization cap</div></div>
+    </div>
+
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search sample ID (e.g. fleurs-60) or Portuguese transcript text..." />
+      <select id="provider">
+        <option value="">All providers</option>
+        <option value="google">Gemini Transcribe 1</option>
+        <option value="assemblyai">AssemblyAI Universal-3.5 Pro</option>
+      </select>
+      <select id="filter">
+        <option value="errors">Rows with word errors (&gt; 0)</option>
+        <option value="all">All 1,838 rows</option>
+      </select>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Sample</th>
+          <th>Provider</th>
+          <th>Word Edits</th>
+          <th>Latency</th>
+          <th>Reference vs. Hypothesis</th>
+        </tr>
+      </thead>
+      <tbody id="rows"><tr><td colspan="5">Loading results.csv...</td></tr></tbody>
+    </table>
+
+    <p class="note">Disclosure: Published by the <a href="https://transcrever.net/">Transcrever</a> team (running AssemblyAI Universal-3.5 Pro in production; AssemblyAI STT-3.7 was not tested). WER is a lexical edit-distance score on read speech and must not be subtracted from 100 as a general accuracy claim.</p>
+  </div>
+
+  <script>
+    function parseCsv(text) {
+      const rows = [];
+      let row = [], cell = '', inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i], next = text[i + 1];
+        if (inQuotes) {
+          if (c === '"' && next === '"') { cell += '"'; i++; }
+          else if (c === '"') inQuotes = false;
+          else cell += c;
+        } else {
+          if (c === '"') inQuotes = true;
+          else if (c === ',') { row.push(cell); cell = ''; }
+          else if (c === '\n') { row.push(cell.replace(/\r$/, '')); rows.push(row); row = []; cell = ''; }
+          else cell += c;
+        }
+      }
+      if (cell || row.length) { row.push(cell.replace(/\r$/, '')); rows.push(row); }
+      const headers = rows[0] || [];
+      return rows.slice(1).filter(r => r.length >= headers.length).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => obj[h] = r[idx]);
+        return obj;
+      });
+    }
+
+    let data = [];
+    const tbody = document.getElementById('rows');
+    const qInput = document.getElementById('q');
+    const provSelect = document.getElementById('provider');
+    const filterSelect = document.getElementById('filter');
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function render() {
+      const q = qInput.value.trim().toLowerCase();
+      const prov = provSelect.value;
+      const mode = filterSelect.value;
+      const filtered = data.filter(r => {
+        if (prov && r.provider !== prov) return false;
+        if (mode === 'errors' && Number(r.word_errors || 0) === 0 && r.status === 'completed') return false;
+        if (q && !(r.sample.toLowerCase().includes(q) || (r.reference || '').toLowerCase().includes(q) || (r.hypothesis || '').toLowerCase().includes(q))) return false;
+        return true;
+      }).slice(0, 150);
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="5">No matching rows.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map(r => `
+        <tr>
+          <td><strong>${escapeHtml(r.sample)}</strong><br><span style="color:#526358">${escapeHtml(r.status)}</span></td>
+          <td>${escapeHtml(r.model || r.provider)}</td>
+          <td>${escapeHtml(r.word_errors)} / ${escapeHtml(r.reference_words)}</td>
+          <td>${r.end_to_end_ms ? (Number(r.end_to_end_ms) / 1000).toFixed(2) + ' s' : '—'}</td>
+          <td><div><strong>Ref:</strong> ${escapeHtml(r.reference)}</div><div style="margin-top:4px;color:#246342"><strong>Hyp:</strong> ${escapeHtml(r.hypothesis)}</div></td>
+        </tr>
+      `).join('');
+    }
+
+    fetch('./results.csv').then(r => r.text()).then(t => {
+      data = parseCsv(t);
+      render();
+    });
+    qInput.addEventListener('input', render);
+    provSelect.addEventListener('change', render);
+    filterSelect.addEventListener('change', render);
+  </script>
+</body>
+</html>

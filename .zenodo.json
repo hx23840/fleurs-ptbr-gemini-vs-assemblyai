@@ -1,0 +1,45 @@
+{
+  "title": "FLEURS pt-BR ASR Benchmark: Gemini Transcribe 1 vs AssemblyAI Universal-3.5 Pro (919 Brazilian Portuguese Recordings)",
+  "upload_type": "dataset",
+  "publication_date": "2026-12-11",
+  "creators": [
+    {
+      "name": "Transcrever Team"
+    }
+  ],
+  "description": "Reproducible, sanitized per-file results (1,838 rows across 919 recordings, 3h 14m 20.1s total audio) comparing Google Gemini Transcribe 1 and AssemblyAI Universal-3.5 Pro on the Google FLEURS pt_br Brazilian Portuguese test split (CC BY 4.0). Includes matched WER/CER, end-to-end elapsed timing, estimated API cost, SHA-256 manifest, and analysis of the 15-minute speaker diarization limit.",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "automatic speech recognition",
+    "Brazilian Portuguese",
+    "pt-BR",
+    "FLEURS",
+    "ASR benchmark",
+    "Word Error Rate",
+    "speaker diarization",
+    "Transcrever"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://transcrever.net/en/blog/gemini-transcribe-vs-assemblyai-pt-br",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://transcrever.net/blog/gemini-transcribe-vs-assemblyai-pt-br",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://transcrever.net/como-testamos-transcricao-pt-br",
+      "relation": "isCompiledBy",
+      "resource_type": "publication-technicalnote"
+    },
+    {
+      "identifier": "https://transcrever.net/",
+      "relation": "isPartOf",
+      "resource_type": "software"
+    }
+  ]
+}

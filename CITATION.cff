@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this Brazilian Portuguese ASR benchmark dataset or evaluation artifacts, please cite it using the metadata below."
+title: "FLEURS pt-BR ASR Benchmark: Gemini Transcribe 1 vs AssemblyAI Universal-3.5 Pro"
+type: dataset
+authors:
+  - name: "Transcrever Team"
+    website: "https://transcrever.net/"
+date-released: "2026-12-11"
+version: "1.0.0"
+license: CC-BY-4.0
+url: "https://transcrever.net/en/blog/gemini-transcribe-vs-assemblyai-pt-br"
+repository-code: "https://github.com/hx23840/fleurs-ptbr-gemini-vs-assemblyai"
+keywords:
+  - automatic-speech-recognition
+  - brazilian-portuguese
+  - pt-br
+  - fleurs
+  - benchmark
+  - word-error-rate
+  - speaker-diarization
