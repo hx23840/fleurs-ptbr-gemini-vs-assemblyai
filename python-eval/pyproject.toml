@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fleurs-ptbr-asr-eval"
+version = "0.1.0"
+description = "Zero-dependency Brazilian Portuguese ASR evaluation utilities (NFKC pt-BR normalization, corpus WER/CER alignment, and CSV benchmark CLI)."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+  { name = "Transcrever Team", email = "support@transcrever.net" }
+]
+keywords = [
+  "asr",
+  "speech-to-text",
+  "wer",
+  "cer",
+  "portuguese",
+  "pt-br",
+  "fleurs",
+  "benchmark",
+  "transcription"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Natural Language :: Portuguese (Brazilian)",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+
+[project.urls]
+Homepage = "https://transcrever.net/"
+"Benchmark Report (English)" = "https://transcrever.net/en/blog/gemini-transcribe-vs-assemblyai-pt-br"
+"Relatorio (Portugues pt-BR)" = "https://transcrever.net/blog/gemini-transcribe-vs-assemblyai-pt-br"
+Methodology = "https://transcrever.net/como-testamos-transcricao-pt-br"
+Repository = "https://github.com/hx23840/fleurs-ptbr-gemini-vs-assemblyai"
+
+[project.scripts]
+fleurs-ptbr-eval = "fleurs_ptbr_asr_eval.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fleurs_ptbr_asr_eval"]
